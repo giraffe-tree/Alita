@@ -1,0 +1,28 @@
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.venv/
+venv/
+
+# Private notes, local datasets and run output
+private/
+.local/
+data/
+*.local.*
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
