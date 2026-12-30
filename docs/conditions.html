@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alita · 条件编辑示例</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f8;color:#132e43;font:16px/1.6 system-ui;margin:0}
+main{max-width:940px;margin:5vh auto;padding:20px}small,b{color:#007563;font-weight:650}
+section{background:white;border-radius:16px;padding:24px;margin:18px 0}h1,h2,p{margin:0 0 14px}h2{font-size:20px}
+input,select,button{font:inherit;color:inherit;border:1px solid #cbd7de;border-radius:8px;padding:9px;background:white;min-width:0}
+button{cursor:pointer;background:#ebf2fa;border-color:transparent;color:#2659b1}button:hover{background:#dce9f6}
+.row{display:grid;grid-template-columns:40px 1.4fr 1fr 1.4fr 56px;gap:10px;align-items:center;margin:12px 0}
+p,.head{color:#51687c;font-size:14px}input:disabled{background:#f2f5f8}
+#logic{width:100%;font:20px monospace}output{display:block;background:#dbf2ed;color:#005d50;padding:15px;border-radius:8px;overflow-wrap:anywhere;margin-top:16px}
+output.error{background:#fff1dc;color:#923d00}
+.operand{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px;min-width:0}.operand[hidden]{display:none}.operand select:first-child{color:#007563;background:#f2faf8}
+@media(max-width:850px){.operand{grid-template-columns:1fr}}
+@media(max-width:620px){.row{grid-template-columns:28px 1fr 1fr;gap:6px}.row .operand{grid-column:2/4}.row>select,.row>button{grid-column:2}.operand{grid-template-columns:78px minmax(0,1fr)}.head{display:none}section{padding:14px}main{padding:10px}}
+</style>
+<main>
+<small>ALITA　/　事件补全　/　交互示例</small>
+<h1>查询会员权益的执行条件</h1>
+<section>
+<h2>简单条件</h2>
+<p>每行独立编号。左右值可选特征或常量。集合中的值用逗号分隔，判断空值或空串时无需填写右值。</p>
+<div class="row head"><span>编号</span><span>左值</span><span>运算符</span><span>右值</span></div>
+<div id="rows"></div>
+<button id="add">＋ 添加条件</button>
+</section>
+<section>
+<h2><label for="logic">组合逻辑</label></h2>
+<p>用编号引用条件，&amp;&amp; 表示与，|| 表示或。先与后或，预览自动显示分组，可用括号指定顺序。</p>
+<input id="logic" value="(1||2)&amp;&amp;3" autocomplete="off">
+<output id="preview" aria-live="polite"></output>
+</section>
+<p>仅预览条件，不执行策略或保存配置。刷新页面可恢复示例。</p>
+</main>
+<script>
+const rows=document.querySelector('#rows'),logic=document.querySelector('#logic'),preview=document.querySelector('#preview')
+let next=1
+function select(label,options,value){
+ const el=document.createElement('select')
+ el.setAttribute('aria-label',label)
+ for(const name of options) el.add(new Option(name,name))
+ el.value=value
+ return el
+}
+function operand(label,kind,value){
+ const box=document.createElement('div')
+ box.className='operand'
+ const source=select(label+'来源',['特征','常量'],kind)
+ const input=document.createElement('input')
+ input.setAttribute('aria-label',label+'常量')
+ input.placeholder='输入常量'
+ const feature=select(label+'特征',['用户类型','会员等级','渠道','城市','最低等级','允许渠道'],kind==='特征'?value:'用户类型')
+ if(kind==='常量')input.value=value
+ box.append(source,feature,input)
+ function sync(){
+  feature.hidden=source.value!=='特征'
+  input.hidden=!feature.hidden
+ }
+ source.oninput=sync
+ sync()
+ box.read=()=>source.value==='特征'?'【'+feature.value+'】':input.value.trim()
+ return box
+}
+function addRow(field='用户类型',op='==',value=''){
+ const id=next++,row=document.createElement('div')
+ row.className='row'
+ row.dataset.id=id
+ const left=operand(id+' 左值','特征',field)
+ const operator=select(id+' 运算符',['>','<','>=','<=','==','!=','in','not in','是否为空值','是否为空串'],op)
+ const right=operand(id+' 右值','常量',value)
+ const del=document.createElement('button')
+ del.textContent='删除'
+ del.onclick=()=>{row.remove();render()}
+ row.append(String(id),left,operator,right,del)
+ rows.append(row)
+ row.oninput=render
+ render()
+}
+function render(){
+ const conditions=new Map()
+ for(const row of rows.children){
+  const [left,op,right]=row.children
+  const unary=op.value.startsWith('是否')
+  right.hidden=unary
+  const text=unary?'':right.read()
+  conditions.set(row.dataset.id,left.read()&&(unary||text)?[left.read(),op.value,text].join(' ').trim():'')
+ }
+ try{
+  const tokens=logic.value.match(/\d+|&&|\|\||\S/g)||[]
+  let i=0
+  function term(){
+   const token=tokens[i++]
+   if(token==='('){
+    const result=or()
+    if(tokens[i++]!==')')throw Error('缺少右括号')
+    return result
+   }
+   if(!/^\d+$/.test(token))throw Error('请填写条件编号或左括号')
+   if(!conditions.has(token))throw Error('找不到条件 '+token+'，请修改组合逻辑')
+   if(!conditions.get(token))throw Error('请填写条件 '+token+' 的比较值')
+   return conditions.get(token)
+  }
+  function and(){
+   let result=term()
+   while(tokens[i]==='&&'){i++;result='（'+result+' 且 '+term()+'）'}
+   return result
+  }
+  function or(){
+   let result=and()
+   while(tokens[i]==='||'){i++;result='（'+result+' 或 '+and()+'）'}
+   return result
+  }
+  const result=or()
+  if(i!==tokens.length)throw Error('请检查编号之间的逻辑符和括号')
+  preview.className=''
+  preview.textContent='执行条件　'+result
+ }catch(e){preview.className='error';preview.textContent=e.message}
+}
+logic.oninput=render
+document.querySelector('#add').onclick=()=>addRow()
+addRow('用户类型','==','VIP')
+addRow('会员等级','>=','3')
+addRow('渠道','in','app, web')
+</script>
+</html>
