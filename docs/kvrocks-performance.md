@@ -33,6 +33,8 @@
 
 ## Alita 如何使用这些数字
 
+后续已完成[本地 Hash 与独立 KV 数据局部性实验](kvrocks-locality.md)，覆盖不同批量大小和块缓存容量。
+
 开发版 [Hash::MGet](https://github.com/apache/kvrocks/blob/4755e91ffbc90905834b73031a413e73211b444a/src/types/redis_hash.cc#L634-L685) 先读元数据，再批量 MultiGet 字段。一次 HMGET 读 30 个字段是一条网络请求，底层仍需查询多个子键，物理读盘数取决于缓存和块布局。既不能直接套用 GET 吞吐，也不能简单除以 30。
 
 若每秒 1 万个事件，每事件查一个 UID 的 30 个 64 B 字段，则需 1 万条 HMGET/s、30 万个字段/s，仅值就有 19.2 MB/s。若分别查 UID 和设备各 30 个字段，则三项翻倍。这是需求换算示例，未设定平台性能目标。
