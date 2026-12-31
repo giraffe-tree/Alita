@@ -39,7 +39,7 @@
 <text x="72" y="624" font-size="19" font-weight="400" fill="#132e43">按业务线限制共享范围，支持多维组合键查询</text>
 <text x="72" y="656" font-size="19" font-weight="400" fill="#132e43">HTTP 补全只能在本模块配置，接入时间待定</text>
 <text x="72" y="688" font-size="19" font-weight="400" fill="#132e43">事件内函数、条件计算与类型转换无需注册</text>
-<text x="72" y="720" font-size="19" font-weight="400" fill="#132e43">示例  ·  读取注册时间，在事件内判断是否为新账号</text>
+<text x="72" y="720" font-size="19" font-weight="400" fill="#132e43">同源同实体放在同一集群，字段独立续期，最长三年</text>
 <text x="72" y="757" font-size="19" font-weight="600" fill="#994800">后续  /  计数器（Redis ZSET）、离线计算</text><rect x="660" y="540" width="410" height="243" rx="15" fill="#e3ecfc"/>
 <text x="682" y="584" font-size="25" font-weight="650" fill="#2659b1">策略灰度</text>
 <text x="884" y="583" font-size="20" font-weight="400" fill="#2659b1">精度 1‰</text>
@@ -56,7 +56,7 @@
 <text x="72" y="883" font-size="24" font-weight="650" fill="#132e43">独立模块  /  名单库</text>
 <text x="72" y="921" font-size="19" font-weight="400" fill="#415e71">支持组合维度，新建时有效期默认 30 天。</text>
 <text x="72" y="954" font-size="19" font-weight="400" fill="#415e71">通过补全查询名单，输出布尔特征供条件引用。</text><rect x="660" y="841" width="732" height="142" rx="15" fill="#132e43"/>
-<text x="684" y="883" font-size="24" font-weight="650" fill="#fff">03    配置版本与回滚</text>
-<text x="1100" y="882" font-size="18" font-weight="400" fill="#95e6d5">独立版本管理</text>
-<text x="684" y="921" font-size="19" font-weight="400" fill="#fff">事件开始时锁定配置快照，执行期间发布的新版本仅影响后续请求。</text>
-<text x="684" y="954" font-size="18" font-weight="400" fill="#fff">单条策略回滚前检查依赖特征，缺少任一特征则保留当前版本并返回失败。</text></svg>
+<text x="684" y="883" font-size="24" font-weight="650" fill="#fff">03    MongoDB 配置同步</text>
+<text x="1100" y="882" font-size="18" font-weight="400" fill="#95e6d5">变更默认永久保留</text>
+<text x="684" y="921" font-size="19" font-weight="400" fill="#fff">启动时全量加载，每 10 秒按序拉取包含完整对象的变更记录。</text>
+<text x="684" y="954" font-size="18" font-weight="400" fill="#fff">只更新受影响的配置。新请求使用同步后的版本，执行中的请求沿用原快照。</text></svg>
