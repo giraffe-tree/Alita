@@ -2,6 +2,8 @@
 
 核对日期为 2026-12-31。Alita 要求 SSD 持久化、Redis 协议、字段独立过期和在线扩容同时成立。**暂不采用 Kvrocks 作为生产特征库。** [最新正式版 2.17.0](https://github.com/apache/kvrocks/releases/tag/v2.17.0) 已支持在线迁槽，但明确禁用了字段过期命令和配置。
 
+单机吞吐和延迟另见[官方历史命令对照与 2.17 第三方测试](kvrocks-performance.md)。
+
 ## 一个实体怎样路由
 
 ![从一个主节点扩为两个主节点，槽号不变，只有一半槽改变归属](kvrocks-routing.svg)
