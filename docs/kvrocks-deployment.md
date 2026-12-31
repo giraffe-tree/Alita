@@ -2,6 +2,8 @@
 
 第一版已确定每个特征使用独立 String 键，按键设置 TTL。下文以验证过的 Kvrocks 2.17.0 为部署基线。3 主 3 副本为联调建议，实际生产规模待压测。正式版无需开启 Hash 字段过期。
 
+当前只需单机，见[运行示例](quickstart.md)。下文的集群章节作为后续扩容参考，集群及控制器不属于当前启动依赖。
+
 ## 本地开发
 
 按[官方启动说明](https://kvrocks.apache.org/docs/getting-started/)使用[固定版本镜像](https://hub.docker.com/r/apache/kvrocks/tags?name=2.17.0)。需要 Docker 和 redis-cli。仅向本机发布 6666，挂载数据卷，容器重建时复用同一个卷。该例用于本地，未设置认证。
