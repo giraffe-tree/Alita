@@ -28,7 +28,7 @@ Kvrocks 2.17.0 和开发版 [4755e91](https://github.com/apache/kvrocks/tree/475
 
 [Database::Expire](https://github.com/apache/kvrocks/blob/v2.17.0/src/storage/redis_db.cc#L106-L142) 取出原记录，修改到期时间，再把完整记录写回元数据列族。[String 的值就在这条记录内](https://kvrocks.apache.org/community/data-structure-on-rocksdb/)。即使扫描旧快照时跳过该键，续期的增量日志仍带着值。Hash 的字段另存为子键，整键续期只重写父记录，无法补回被跳过的子键。
 
-如果允许独立 KV，更新一个特征时优先使用 `SET {UID}:F_1000 新值 PXAT 绝对毫秒时间戳`。同一逻辑写入重试时沿用原截止时间。仅延长寿命时使用 PEXPIREAT 并检查返回值。既定原生 Hash 要求尚未调整。
+第一版已确认使用独立 KV。更新一个特征时优先使用 `SET {UID}:F_1000 新值 PXAT 绝对毫秒时间戳`。同一逻辑写入重试时沿用原截止时间。仅延长寿命时使用 PEXPIREAT 并检查返回值。见[部署指南](kvrocks-deployment.md)。
 
 这是同机两进程、正常切槽与正常重启的正确性实验。未覆盖跨机时钟偏差、故障中断、磁盘高水位或持续高并发。重试无最终失败，未测生产延迟上限。
 

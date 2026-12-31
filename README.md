@@ -11,10 +11,11 @@ Alita 是面向业务安全和内容安全的开源智能风控平台设计稿�
 | 想弄清什么 | 从哪里开始 |
 |---|---|
 | 配置如何发布、增量同步，特征存储有哪些候选 | [第一版技术设计](docs/technical-design.md) |
+| 普通 KV 特征库如何部署与验证 | [Kvrocks 单机与三主三副本部署](docs/kvrocks-deployment.md) |
 | Kvrocks 如何在线加节点，迁移中续期是否安全 | [Kvrocks 原理图、社区进展与双版本实测](docs/kvrocks-scale.md) |
 | 字段 TTL 在扩容与重启后是否正确 | [Garnet 在线迁移实测](docs/garnet-scale.md) |
 | 哪些 SSD 引擎支持字段过期，集群扩容时如何路由 | [持久化 KV 选型与路由](docs/ssd-kv.md) |
-| 千亿个 Hash 字段如何独立过期、续期和分集群 | [Redis 协议选型与本地实验](docs/feature-storage.md) |
+| 千亿个特征键如何独立过期、续期和分集群 | [Redis 协议选型与本地实验](docs/feature-storage.md) |
 | 如何接入统一 HTTP 接口、拆分 JSON 入参并识别返回码 | [请求与响应示例](docs/domain.md#事件接入与入参拆分) |
 | 事件如何补全特征，按顺序执行策略组，返回结果并触发处罚 | [第一版领域模型与执行示例](docs/domain.md) |
 | 哪些规则已经确定，哪些实现细节还需要讨论 | [待确认问题与边界案例](docs/open-questions.md) |
