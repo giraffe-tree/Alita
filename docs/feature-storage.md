@@ -34,7 +34,7 @@ F_1234 对应 username，F_1235 对应 phone。第 5 天只更新 username，pho
 |---|---|---|
 | [Redis 8](https://redis.io/legal/licenses/) | HSETEX、HEXPIRE、HTTL，提供 AGPLv3 选项 | 内存命令基线，重点测量紧凑编码与内存成本 |
 | [Valkey 9](https://valkey.io/commands/hsetex/) | HSETEX 和 [HEXPIRE](https://valkey.io/commands/hexpire/) 自 9.0 可用 | 同命令对照候选，单独核算字段索引开销 |
-| [Apache Kvrocks](https://kvrocks.apache.org/docs/supported-commands/) | 命令表将字段过期列为 unstable，[2.17.0 发布说明](https://github.com/apache/kvrocks/releases/tag/v2.17.0)明确禁用。HSETEXPIRE 是整键过期 | 跟进磁盘方案，待稳定版本通过字段过期验收再纳入 |
+| [Apache Kvrocks](https://kvrocks.apache.org/docs/supported-commands/) | 命令表将字段过期列为 unstable，[2.17.0 发布说明](https://github.com/apache/kvrocks/releases/tag/v2.17.0)明确禁用。HSETEXPIRE 是整键过期 | [开发版字段过期与迁槽实测](kvrocks-scale.md)，待正式版通过两项验收再纳入 |
 | [KeyDB](https://docs.keydb.dev/blog/2021/06/08/blog-post/) | EXPIREMEMBER 属于扩展命令 | 需额外适配和验证原子续期 |
 | [TairHash](https://github.com/tair-opensource/TairHash) | Redis 模块提供 EXHSET ... EX 和专用读命令 | 可作扩展方案，不与原生 Hash 命令直接混用 |
 

@@ -11,6 +11,7 @@ Alita 是面向业务安全和内容安全的开源智能风控平台设计稿�
 | 想弄清什么 | 从哪里开始 |
 |---|---|
 | 配置如何发布、增量同步，特征存储有哪些候选 | [第一版技术设计](docs/technical-design.md) |
+| Kvrocks 如何在线加节点，迁移中续期是否安全 | [Kvrocks 原理图、社区进展与双版本实测](docs/kvrocks-scale.md) |
 | 字段 TTL 在扩容与重启后是否正确 | [Garnet 在线迁移实测](docs/garnet-scale.md) |
 | 哪些 SSD 引擎支持字段过期，集群扩容时如何路由 | [持久化 KV 选型与路由](docs/ssd-kv.md) |
 | 千亿个 Hash 字段如何独立过期、续期和分集群 | [Redis 协议选型与本地实验](docs/feature-storage.md) |

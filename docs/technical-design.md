@@ -47,4 +47,4 @@
 
 ## 千亿级特征存储
 
-参见[Redis 协议候选、字段 TTL 实验与容量试算](feature-storage.md)。生产特征主体必须放在 SSD，参见[持久化 KV 核对与路由方案](ssd-kv.md)。具体引擎尚未定型。配置快照留在引擎进程内。计数器沿用 Redis ZSET，特征写入流程和名单底层实现仍另议。
+参见[Redis 协议候选、字段 TTL 实验与容量试算](feature-storage.md)。生产特征主体必须放在 SSD，参见[持久化 KV 核对与路由方案](ssd-kv.md)。引擎须同时支持字段独立 TTL 和平滑扩容，尚未定型。参见 [Kvrocks 在线扩容验证](kvrocks-scale.md)。配置快照留在引擎进程内。计数器沿用 Redis ZSET，特征写入流程和名单底层实现仍另议。

@@ -8,7 +8,9 @@
 
 截至本次核对，以下开源自建候选中，尚未验证有稳定发行版同时满足 SSD 主存储、原生 Redis Hash、单命令字段写入并续期、可靠的过期空间回收，以及目标规模下的可运维性。不能将“引擎成熟”直接推断为“该组合已经成熟”。
 
-### 1. Apache Kvrocks 2.17.0
+### 1. Apache Kvrocks 2.17.0 与开发分支
+
+[双版本实测与四张图](kvrocks-scale.md)覆盖分批迁槽、重试、整键续期和重启校验。开发版纯字段 TTL 在本地通过迁移和重启校验。两版都在迁移途中延长整键寿命时复现了字段缺失。生产选型暂不通过。集群内迁槽无法替代跨物理集群的上层路由。
 
 基于 RocksDB，提供 Redis 协议和[集群内槽迁移](https://kvrocks.apache.org/docs/cluster/)。[2.17.0 发布说明](https://github.com/apache/kvrocks/releases/tag/v2.17.0)明确禁用 Hash 字段过期命令与配置。[命令表](https://kvrocks.apache.org/docs/supported-commands/)中的 HSETEXPIRE 设置整个键的寿命，不能用来给手机号续期。
 
