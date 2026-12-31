@@ -39,7 +39,7 @@
 <text x="72" y="624" font-size="19" font-weight="400" fill="#132e43">按业务线限制共享范围，支持多维组合键查询</text>
 <text x="72" y="656" font-size="19" font-weight="400" fill="#132e43">HTTP 补全只能在本模块配置，接入时间待定</text>
 <text x="72" y="688" font-size="19" font-weight="400" fill="#132e43">事件内函数、条件计算与类型转换无需注册</text>
-<text x="72" y="720" font-size="19" font-weight="400" fill="#132e43">同源同实体放在同一集群，字段独立续期，最长三年</text>
+<text x="72" y="720" font-size="19" font-weight="400" fill="#132e43">SSD 持久化，同源同实体同路由，字段最长三年</text>
 <text x="72" y="757" font-size="19" font-weight="600" fill="#994800">后续  /  计数器（Redis ZSET）、离线计算</text><rect x="660" y="540" width="410" height="243" rx="15" fill="#e3ecfc"/>
 <text x="682" y="584" font-size="25" font-weight="650" fill="#2659b1">策略灰度</text>
 <text x="884" y="583" font-size="20" font-weight="400" fill="#2659b1">精度 1‰</text>
