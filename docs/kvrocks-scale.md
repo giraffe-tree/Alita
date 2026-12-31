@@ -4,6 +4,8 @@
 
 单机吞吐和延迟另见[官方历史命令对照与 2.17 第三方测试](kvrocks-performance.md)。
 
+[普通 String 迁槽续期对照实验](kvrocks-string-ttl.md)中，两版均通过仅续期、改值并续期及自然过期校验。同批 Hash 整键续期仍出现字段缺失。
+
 ## 一个实体怎样路由
 
 ![从一个主节点扩为两个主节点，槽号不变，只有一半槽改变归属](kvrocks-routing.svg)
